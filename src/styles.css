@@ -225,7 +225,7 @@ body,
   background: transparent;
   color: #c2d0dc;
   font-size: 12px;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -250,6 +250,13 @@ body,
 
 .dock-btn.accent:hover {
   background: rgba(255, 198, 110, 0.22);
+}
+
+.dock-btn.music-playing {
+  color: #fff6e5;
+  background: rgba(240, 201, 135, 0.20);
+  border-color: rgba(240, 201, 135, 0.56);
+  box-shadow: 0 0 14px rgba(240, 201, 135, 0.22);
 }
 
 .hint-line {

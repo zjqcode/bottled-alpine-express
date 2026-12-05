@@ -14,7 +14,13 @@ import { createTerrainAndCutaway } from './scene/createTerrainAndCutaway.js';
 import { createStationAndCableway } from './scene/createStationAndCableway.js';
 import { createTrainAndTracks } from './scene/createTrainAndTracks.js';
 import { createSnowAndAtmosphere } from './scene/createSnowAndAtmosphere.js';
-import { playTrainWhistle } from './scene/audioEngine.js';
+import {
+  playTrainWhistle,
+  toggleMusicBox,
+  startMusicBox,
+  getMusicBoxState,
+  setMusicStateListener,
+} from './scene/audioEngine.js';
 
 const canvas = document.getElementById('scene-canvas');
 
@@ -158,6 +164,50 @@ btnWhistle.addEventListener('click', () => {
   trainCtrl.triggerWhistleBurst();
   playTrainWhistle();
 });
+
+const btnMusic = document.getElementById('btn-music');
+let userManuallyMuted = false;
+
+function syncMusicButtonUI() {
+  const state = getMusicBoxState();
+  const playing = state === 'playing';
+  btnMusic.classList.toggle('active', playing);
+  btnMusic.classList.toggle('music-playing', playing);
+  if (playing) {
+    btnMusic.textContent = '♪ 八音盒: 开';
+  } else if (state === 'waiting') {
+    btnMusic.textContent = '♪ 八音盒: 待播';
+  } else {
+    btnMusic.textContent = '♪ 八音盒: 关';
+  }
+}
+
+setMusicStateListener(syncMusicButtonUI);
+
+function removeFirstGestureUnlock() {
+  window.removeEventListener('pointerdown', unlockMusicOnFirstGesture, true);
+  window.removeEventListener('keydown', unlockMusicOnFirstGesture, true);
+}
+
+btnMusic.addEventListener('click', (e) => {
+  e.stopPropagation();
+  removeFirstGestureUnlock();
+  const nowActive = toggleMusicBox();
+  userManuallyMuted = !nowActive;
+  syncMusicButtonUI();
+});
+
+// Seamless first-interaction autoplay unlock (avoids pre-gesture AudioContext console warnings)
+function unlockMusicOnFirstGesture(e) {
+  if (e.target && e.target.id === 'btn-music') return;
+  removeFirstGestureUnlock();
+  if (!userManuallyMuted && getMusicBoxState() !== 'playing') {
+    startMusicBox();
+    syncMusicButtonUI();
+  }
+}
+window.addEventListener('pointerdown', unlockMusicOnFirstGesture, true);
+window.addEventListener('keydown', unlockMusicOnFirstGesture, true);
 
 document.getElementById('btn-reset').addEventListener('click', () => {
   controls.autoRotate = false;
