@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Bottled Express · 瓶中雪岭</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Editorial Museum Gallery Overlay -->
+      <div id="ui-overlay" class="ui-overlay">
+        <header class="top-bar">
+          <div class="title-block">
+            <div class="eyebrow">A CURIOSITY FROM THE HIGH ALPS · 雪岭微缩秘境</div>
+            <h1 class="hero-title">
+              The Bottled <span class="italic-accent">Express</span>
+            </h1>
+            <p class="subtitle">
+              A whisper of steam, an alpine twilight. Departed at winter dusk. 1928
+            </p>
+          </div>
+
+          <div class="specimen-mark">
+            <div class="mark-no">No. 09</div>
+            <div class="mark-meta">46°32'N · 07°59'E</div>
+            <div class="mark-meta">ELEVATION 2,480M</div>
+          </div>
+        </header>
+
+        <!-- Bottom-Left Specimen Card -->
+        <aside class="specimen-card" aria-label="Specimen details">
+          <div class="card-tag">ALPINE NARROW-GAUGE</div>
+          <h2 class="card-title">Alpenhalt Express · 雪山红列车</h2>
+          <p class="card-desc">
+            手绘玻璃瓶封存冬夜阿尔卑斯雪岭：三拱石桥跨过冰瀑深谷，红色蒸汽列车穿行于雪顶木屋车站与高空缆车之间，瓶底隐藏着微光石英水晶矿洞。
+          </p>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-k">GAUGE</span>
+              <span class="spec-v">1,000 mm</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">SUMMIT PASS</span>
+              <span class="spec-v">2,480 m</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">STRATA</span>
+              <span class="spec-v">Alpine Quartz</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-k">LIGHTING</span>
+              <span class="spec-v">Solstice Lantern</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Bottom-Center Interactive Dock -->
+        <nav class="control-dock" aria-label="Scene controls">
+          <div class="dock-group presets">
+            <button class="dock-btn active" data-preset="overview">全景</button>
+            <button class="dock-btn" data-preset="station">车站</button>
+            <button class="dock-btn" data-preset="train">红列车</button>
+            <button class="dock-btn" data-preset="cutaway">水晶秘境</button>
+            <button class="dock-btn" data-preset="summit">雪顶缆车</button>
+          </div>
+          <div class="dock-divider"></div>
+          <div class="dock-group actions">
+            <button id="btn-autorotate" class="dock-btn">自动旋转</button>
+            <button id="btn-snow" class="dock-btn active">降雪: 轻</button>
+            <button id="btn-train-run" class="dock-btn active">运行中</button>
+            <button id="btn-whistle" class="dock-btn accent">鸣笛</button>
+            <button id="btn-reset" class="dock-btn">重置</button>
+            <button id="btn-clean" class="dock-btn" title="隐藏界面">纯净</button>
+          </div>
+        </nav>
+
+        <div class="hint-line">DRAG ORBIT · SCROLL ZOOM · 拖拽旋转视角</div>
+      </div>
+
+      <!-- Restore UI pill when in Clean Mode -->
+      <button id="btn-show-ui" class="restore-ui-btn hidden">显示展签界面</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
