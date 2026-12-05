@@ -6,6 +6,8 @@ a glass bottle.
 
 **Live demo:** https://zjqcode.github.io/bottled-alpine-express/
 
+![The Bottled Alpine Express](docs/preview.png)
+
 ## What's inside
 
 | Path | Purpose |
